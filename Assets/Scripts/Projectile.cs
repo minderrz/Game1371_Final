@@ -10,12 +10,16 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float launchForce = 15f;
     [SerializeField] private float lifetime = 3f;
     [SerializeField] private int damage = 1;
+    [SerializeField] private float speed;
+    private Rigidbody rb;
 
     void Start()
     {
         // TODO: Launch the projectile forward one time using its Rigidbody and the launchForce variable.
         //       Hint: AddForce takes a ForceMode. Pick one that sets the speed instantly
         //       instead of pushing gradually over time.
+        rb = GetComponent<Rigidbody>();
+        rb.AddForce(transform.forward * speed, ForceMode.Impulse);
 
         // TODO: Make the projectile ignore the player's collider.
         //       Hint: Physics has a method that turns off collisions between two specific colliders.
@@ -27,6 +31,11 @@ public class Projectile : MonoBehaviour
     {
         // TODO: When the projectile hits an enemy, damage it using the damage variable.
         //       Hint: Coins use trigger colliders, so they never call OnCollisionEnter.
+        if(collision.gameObject.CompareTag("Enemy"))
+        {
+            Enemy enemy = collision.gameObject.GetComponent<Enemy>();
+            enemy.Die();
+        }
 
         // TODO: Destroy the projectile when it hits anything.
     }

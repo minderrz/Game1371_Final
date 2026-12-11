@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
     {
         // TODO: Fill spawnLocations with every spawn point in the scene.
         //       Hint: Finding objects by their tag gives you GameObjects, but spawnLocations holds Transforms.
+        GameObject playerObject = GameObject.FindWithTag("Player");
     }
 
     void Update()

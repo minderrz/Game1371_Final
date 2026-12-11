@@ -12,18 +12,29 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int damage = 10;
     [SerializeField] private int health = 1;
     [SerializeField] private GameObject coinPrefab;
+    private bool isDead = false;
+   
     private Transform target;
 
+    void Start()
+    {
+
+    }
     void Update()
     {
         // TODO: Move toward the target at a constant speed using the speed variable.
         //       The enemy must not speed up or slow down as it gets closer.
+        transform.rotation = Quaternion.LookRotation(target.position - transform.position, Vector3.up);
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+
         //       Hint: Lerp eases in and slows down near the target. Look for a Vector3 method
         //       that moves a fixed maximum distance each frame instead.
         //       Hint: Use the enemy's own height for the target position so it doesn't tilt or sink.
+   
 
         // TODO: Make the enemy face the target.
         //       Hint: Transform has a method that turns an object to look at a position.
+
     }
 
     /// <summary>
@@ -32,6 +43,7 @@ public class Enemy : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         // TODO: Store newTarget so the enemy knows what to chase.
+        target = newTarget;
     }
 
     /// <summary>
@@ -39,15 +51,26 @@ public class Enemy : MonoBehaviour
     /// </summary>
     public void TakeHit(int amount)
     {
+           if (health <= 0)
+        {
+            health = 0;
+            isDead = true;
+
+            Die();
+        }
         // TODO: Lower health by amount and call Die() when it reaches zero or below.
     }
 
     /// <summary>
     /// Drops this enemy's coin where it died, then removes the enemy.
     /// </summary>
-    private void Die()
+    public void Die()
+    
     {
         // TODO: Spawn the coinPrefab where the enemy is, then destroy the enemy.
+        Instantiate(coinPrefab); 
+        Destroy (gameObject);
+        
     }
 
     private void OnCollisionEnter(Collision collision)
